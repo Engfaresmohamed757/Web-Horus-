@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HORUS - Premium 3D Fashion Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay loop muted playsinline id="backgroundVideo">
+            <source src="./He doesn't just ride the storm. Every flap of his wings creates it.  _Quick question for the mythology experts- Horus is the god of the sky, but what did his right and left eyes represent  _ (1).mp4" type="video/mp4">
+            <!-- Fallback if video fails -->
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="brand">
+                    <img class="site-logo" src="./44.jpg" alt="Horus logo"/>
+                    <span class="site-name">HORUS</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#products" class="nav-link">Products</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="admin-btn" id="adminBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with 3D Scene -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="product-showcase">
+                    <h2 class="product-title">PREMIUM FASHION COLLECTION</h2>
+                    <p class="product-subtitle">Experience the future of online shopping</p>
+                    <div class="floating-product" id="floatingProduct">
+                        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=1000&fit=crop&auto=format" alt="Premium Fashion" class="animated-image">
+                    </div>
+                    <div class="product-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                <div class="cta-section">
+                    <h3>EXCLUSIVE COLLECTION</h3>
+                    <p>Discover our latest premium fashion line</p>
+                    <button class="cta-btn" id="exploreBtn">Shop Now</button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="model-display" id="modelDisplay">
+                    <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&h=1200&fit=crop&auto=format" alt="Fashion Model" class="animated-image">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="features-section">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h4>Fast Shipping</h4>
+                <p>Free worldwide delivery</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>Secure Payment</h4>
+                <p>100% secure transactions</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h4>Easy Returns</h4>
+                <p>30-day return policy</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <h2 class="section-title" id="galleryTitle">Product Gallery</h2>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all" id="allProductsBtn">All Products</button>
+                <button class="filter-btn" data-filter="tshirt" id="tshirtsBtn">T-Shirts</button>
+                <button class="filter-btn" data-filter="jeans" id="jeansBtn">Jeans</button>
+                <button class="filter-btn" data-filter="dress" id="dressesBtn">Dresses</button>
+                <button class="filter-btn" data-filter="jacket" id="jacketsBtn">Jackets</button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productDetailsModal">
+        <div class="modal-content product-details-modal">
+            <div class="modal-header">
+                <h3 id="productDetailsTitle">Product Details</h3>
+                <button class="close-btn" id="closeProductDetails">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="product-details-content">
+                    <div class="product-images">
+                        <div class="main-image">
+                            <img id="mainProductImage" src="" alt="Product Image">
+                            <div class="image-zoom">
+                                <i class="fas fa-search-plus"></i>
+                            </div>
+                        </div>
+                        <div class="thumbnail-images" id="thumbnailImages">
+                            <!-- Thumbnail images will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h4 id="productDetailsName">Product Name</h4>
+                        <div class="product-rating">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="rating-text">(4.8) 124 reviews</span>
+                        </div>
+                        <div class="product-price-section">
+                            <span class="current-price" id="productDetailsPrice">$199.99</span>
+                            <span class="original-price" id="productOriginalPrice">$249.99</span>
+                            <span class="discount" id="productDiscount">20% OFF</span>
+                        </div>
+                        <div class="product-description" id="productDetailsDescription">
+                            Product description will be loaded here...
+                        </div>
+                        <div class="product-specifications">
+                            <h5>Specifications</h5>
+                            <div class="specs-grid">
+                                <div class="spec-item">
+                                    <span class="spec-label">Material:</span>
+                                    <span class="spec-value" id="productMaterial">100% Cotton</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Size:</span>
+                                    <span class="spec-value" id="productSize">M, L, XL</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Color:</span>
+                                    <span class="spec-value" id="productColor">Black, White, Blue</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Care:</span>
+                                    <span class="spec-value" id="productCare">Machine Wash</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-options">
+                            <div class="size-selector">
+                                <label>Size:</label>
+                                <div class="size-options" id="sizeOptions">
+                                    <button class="size-btn" data-size="S">S</button>
+                                    <button class="size-btn active" data-size="M">M</button>
+                                    <button class="size-btn" data-size="L">L</button>
+                                    <button class="size-btn" data-size="XL">XL</button>
+                                </div>
+                            </div>
+                            <div class="color-selector">
+                                <label>Color:</label>
+                                <div class="color-options" id="colorOptions">
+                                    <button class="color-btn active" data-color="black" style="background: #000;"></button>
+                                    <button class="color-btn" data-color="white" style="background: #fff;"></button>
+                                    <button class="color-btn" data-color="blue" style="background: #007bff;"></button>
+                                </div>
+                            </div>
+                            <div class="quantity-selector">
+                                <label>Quantity:</label>
+                                <div class="quantity-controls">
+                                    <button class="qty-btn" id="decreaseQty">-</button>
+                                    <span class="qty-value" id="quantityValue">1</span>
+                                    <button class="qty-btn" id="increaseQty">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-primary" id="addToCartFromDetails">
+                                <i class="fas fa-shopping-cart"></i>
+                                Add to Cart
+                            </button>
+                            <button class="btn btn-secondary" id="addToWishlist">
+                                <i class="fas fa-heart"></i>
+                                Add to Wishlist
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping Cart</h3>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div class="cart-total">
+                    <h4>Total: $<span id="cartTotal">0.00</span></h4>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearCart">Clear Cart</button>
+                <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-modal">
+            <div class="modal-header">
+                <h3>Admin Panel</h3>
+                <button class="close-btn" id="closeAdmin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="admin-tabs">
+                    <button class="tab-btn active" data-tab="products">Products</button>
+                    <button class="tab-btn" data-tab="orders">Orders</button>
+                    <button class="tab-btn" data-tab="payments">Payments</button>
+                </div>
+                
+                <div class="tab-content active" id="productsTab">
+                    <h4>Manage Products</h4>
+                    <form class="product-form" id="productForm">
+                        <input type="text" placeholder="Product Name" id="productName" required>
+                        <input type="number" placeholder="Price" id="productPrice" required>
+                        
+                        <!-- Image Upload Section -->
+                        <div class="image-upload-section">
+                            <label class="upload-label">Product Images</label>
+                            <div class="image-upload-options">
+                                <div class="upload-option">
+                                    <input type="radio" name="imageSource" value="url" id="imageUrl" checked>
+                                    <label for="imageUrl">Image URL</label>
+                                    <input type="text" placeholder="Enter image URL" id="productImageUrl" class="image-input">
+                                </div>
+                                <div class="upload-option">
+                                    <input type="radio" name="imageSource" value="upload" id="imageUpload">
+                                    <label for="imageUpload">Upload from Device</label>
+                                    <input type="file" id="productImageFile" accept="image/*" multiple class="file-input" style="display: none;">
+                                    <button type="button" class="file-upload-btn" onclick="document.getElementById('productImageFile').click()">
+                                        <i class="fas fa-upload"></i> Choose Images
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="image-preview" id="imagePreview">
+                                <!-- Preview images will be shown here -->
+                            </div>
+                        </div>
+                        
+                        <textarea placeholder="Description" id="productDescription"></textarea>
+                        <button type="submit" class="btn btn-primary">Add Product</button>
+                    </form>
+                    <div class="products-list" id="adminProductsList">
+                        <!-- Admin products list -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="ordersTab">
+                    <h4>Order Management</h4>
+                    <div class="orders-list" id="ordersList">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+
+                <div class="tab-content" id="paymentsTab">
+                    <h4>Payment Methods</h4>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <i class="fab fa-cc-visa"></i>
+                            <span>Visa</span>
+                            <button class="btn btn-small">Configure</button>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-cc-mastercard"></i>
+                            <span>Mastercard</span>
+                            <button class="btn btn-small">Configure</button>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-paypal"></i>
+                            <span>PayPal</span>
+                            <button class="btn btn-small">Configure</button>
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-bitcoin"></i>
+                            <span>Bitcoin</span>
+                            <button class="btn btn-small">Configure</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Checkout</h3>
+                <button class="close-btn" id="closeCheckout">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="checkout-form" id="checkoutForm">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <textarea id="address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="visa">Visa</option>
+                            <option value="mastercard">Mastercard</option>
+                            <option value="paypal">PayPal</option>
+                            <option value="bitcoin">Bitcoin</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelCheckout">Cancel</button>
+                <button class="btn btn-primary" id="confirmOrder">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">Customer Reviews</h2>
+            <div class="reviews-container" id="reviewsContainer">
+                <!-- Reviews will be dynamically loaded here -->
+            </div>
+            <button class="btn btn-primary" id="addReviewBtn">Add Your Review</button>
+        </div>
+    </section>
+
+    <!-- Social Media & Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Follow Us</h2>
+            <div class="social-media-container">
+                <a href="https://facebook.com/dezel" target="_blank" class="social-link" title="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                    <span>Facebook</span>
+                </a>
+                <a href="https://instagram.com/dezel" target="_blank" class="social-link" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                    <span>Instagram</span>
+                </a>
+                <a href="https://tiktok.com/@dezel" target="_blank" class="social-link" title="TikTok">
+                    <i class="fab fa-tiktok"></i>
+                    <span>TikTok</span>
+                </a>
+                <a href="https://twitter.com/dezel" target="_blank" class="social-link" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                    <span>Twitter</span>
+                </a>
+                <a href="https://youtube.com/dezel" target="_blank" class="social-link" title="YouTube">
+                    <i class="fab fa-youtube"></i>
+                    <span>YouTube</span>
+                </a>
+                <a href="https://whatsapp.com/dezel" target="_blank" class="social-link" title="WhatsApp">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About DEZEL</h3>
+                    <p>Premium fashion for the modern lifestyle. Experience quality, style, and innovation.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#reviews">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-envelope"></i> info@dezel.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Fashion St, New York</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 DEZEL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Add Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Write a Review</h3>
+                <button class="close-btn" id="closeReviewModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form class="review-form" id="reviewForm">
+                    <div class="form-group">
+                        <label>Your Name</label>
+                        <input type="text" id="reviewerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="rating-input">
+                            <input type="radio" name="rating" value="5" id="rating5">
+                            <label for="rating5"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="4" id="rating4">
+                            <label for="rating4"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="3" id="rating3">
+                            <label for="rating3"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="2" id="rating2">
+                            <label for="rating2"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="1" id="rating1">
+                            <label for="rating1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Product ID (optional)</label>
+                        <input type="number" id="reviewProductId">
+                    </div>
+                    <div class="form-group">
+                        <label>Your Review</label>
+                        <textarea id="reviewText" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Selector -->
+    <div class="language-selector">
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+        </select>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
